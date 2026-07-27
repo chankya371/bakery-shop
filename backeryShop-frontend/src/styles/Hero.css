@@ -1,0 +1,184 @@
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Images */
+
+.hero-slide{
+    position:absolute;
+    inset:0;
+
+    background-size:cover;
+    background-position:center;
+
+    opacity:0;
+
+    transform:scale(1);
+
+    transition:
+        opacity 1.5s ease,
+        transform 6s linear;
+}
+
+.hero-slide.active{
+    opacity:1;
+    transform:scale(1.08);
+}
+
+/* Overlay */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.20),
+        rgba(0,0,0,.08)
+    );
+}
+
+/* Content */
+
+.hero-content{
+    position:absolute;
+    top:55%;
+    left:8%;
+    transform:translateY(-50%);
+
+    max-width:550px;
+
+    color:white;
+
+    z-index:5;
+
+    animation:slideUp .8s ease;
+}
+
+/* Badge */
+
+.hero-tag{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(12px);
+
+    margin-bottom:20px;
+
+    font-size:15px;
+
+    font-weight:500;
+}
+
+/* Heading */
+
+.hero-content h1{
+
+    font-size:68px;
+
+    line-height:1.1;
+
+    margin-bottom:20px;
+}
+
+/* Paragraph */
+
+.hero-content p{
+
+    font-size:20px;
+
+    line-height:1.7;
+
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:18px;
+}
+
+.shop-btn{
+
+    padding:16px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#C97A40;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.shop-btn:hover{
+
+    background:#A45A2A;
+
+    transform:translateY(-3px);
+}
+
+.menu-btn{
+
+    padding:16px 35px;
+
+    border:2px solid white;
+
+    border-radius:40px;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.menu-btn:hover{
+
+    background:white;
+
+    color:#6B3E26;
+}
+
+/* Animation */
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translate(-30px,-50%);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translate(0,-50%);
+    }
+
+}
