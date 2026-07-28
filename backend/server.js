@@ -2,7 +2,10 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
+
+// Import Routes
 import cartRoutes from "./routes/cartRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
@@ -14,6 +17,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/cart", cartRoutes);
+app.use("/api/auth", authRoutes);
 
 // Database Connection
 mongoose.connect(process.env.MONGO_URI)
